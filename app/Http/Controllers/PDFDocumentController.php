@@ -970,8 +970,10 @@ class PDFDocumentController extends Controller
                 while (!empty($groupItems)) {
                     $spaceLeft = $itemsPerPage - $currentPageItemsCount; // Сколько элементов помещается на страницу
 
-                    if ($spaceLeft == 0) {
-                        // Если на текущей странице нет места, переходим к следующей
+                    if ($spaceLeft <= 0) {
+                        // Нет места, переходим к следующей странице. Меньше нуля бывает после
+                        // запаса под перечень регионов в НПА: array_splice с отрицательной
+                        // длиной ничего не забирает, и цикл висел до таймаута.
                         $pages[] = $currentPage;
                         $currentPage = [
                             'groups' => [],
